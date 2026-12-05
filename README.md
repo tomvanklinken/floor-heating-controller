@@ -50,10 +50,22 @@ t.o.v. de voeding: + zit ónder (pin 5), − zit bóven (pin 2).
 
 ### Instellingen op de Jaga printplaat (JDPC)
 
-Er zit **geen mode-schakelaar** op de print: de bedrijfsmodus ligt vast in de
-DPC-configuratiecode op de sticker van de behuizing (`DPC.HC63xx` = BMS
-0-10V). De rotary-switch hoort op zijn originele stand te blijven staan;
-stand `0` is uitsluitend een instelstand.
+De **rotary-switch (roterende dipswitch)** op de print bepaalt de
+bedrijfsmodus. Jaga documenteert de volledige standentabel nergens publiek;
+dit is wat bekend is uit ervaring en de
+[HA-community thread](https://community.home-assistant.io/t/custom-jaga-dbh-controller-with-esphome/649769):
+
+| Stand | Betekenis |
+| --- | --- |
+| `B` | fabrieksinstelling (af fabriek) |
+| `5` | **0-10V/BMS-aansturing — deze stand gebruiken wij** |
+| `0` | instelstand (o.a. raamcontact aan/uit, zie tabel hieronder) |
+
+Bij stand `5` reageert de unit puur op het 0-10V-signaal. Eventuele knoppen
+op een aangesloten bedieningspaneel werken dan als begrenzer van de maximale
+fansnelheid. De officiële handleiding (D03-B) noemt alleen stand `0` en
+"de originele stand"; de modus-sticker (`DPC.HC63xx`) op de behuizing geeft
+aan met welke configuratiecode de controller geleverd is.
 
 | Instelling | Hoe | Bereik / default |
 | --- | --- | --- |
