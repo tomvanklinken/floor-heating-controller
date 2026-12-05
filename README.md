@@ -24,6 +24,60 @@ Standaard I2C-pinnen voor de GP8403: SDA = GPIO8, SCL = GPIO9
 (aanpasbaar via de substitutions `i2c_sda_pin` / `i2c_scl_pin`). GPIO8 is
 daardoor bezet; er is dus geen status-LED.
 
+## Aansluiting op de originele Jaga controller
+
+De DBH-SET draait in **BMS-modus 0-10 V**; de GP8403 neemt de rol van het
+domotica-systeem over. De handleidingen staan in Paperless (correspondent
+"Jaga"); het aansluitschema staat in de BMS 0-10V handleiding D03-B op
+p. 6 (NL) / p. 27 (EN).
+
+### Pinout connector (6-polig, groene klem op de Jaga print)
+
+Pinnummering op de connector:
+
+```
+bovenrij:  1  2  3
+onderrij:  4  5  6
+```
+
+| Functie             | + pin | − pin | Opmerking                                              |
+| ------------------- | ----- | ----- | ------------------------------------------------------ |
+| Voeding 24 V DC     | 1     | 4     | alleen bij de 24V-voedingsvariant (230V-adapter: n.v.t.) |
+| Stuursignaal 0-10 V | 5     | 2     | GP8403 kanaal 0 → pin 5, GND → pin 2                   |
+
+Pin 3 en 6 worden niet gebruikt. **Let op:** het 0-10V-paar ligt diagonaal
+t.o.v. de voeding: + zit ónder (pin 5), − zit bóven (pin 2).
+
+### Instellingen op de Jaga printplaat (JDPC)
+
+Er zit **geen mode-schakelaar** op de print: de bedrijfsmodus ligt vast in de
+DPC-configuratiecode op de sticker van de behuizing (`DPC.HC63xx` = BMS
+0-10V). De rotary-switch hoort op zijn originele stand te blijven staan;
+stand `0` is uitsluitend een instelstand.
+
+| Instelling | Hoe | Bereik / default |
+| --- | --- | --- |
+| Max. watertemperatuur **koelen** | `-` vasthouden tot blauwe LED 5× knippert, instellen met `-`/`+`, afsluiten: `-` vasthouden tot blauwe LED 5× knippert | 12-26 °C, default 24 °C |
+| Min. watertemperatuur **verwarmen** | `+` vasthouden tot rode LED 5× knippert, instellen met `-`/`+`, afsluiten: `+` vasthouden tot rode LED 5× knippert | 24-38 °C, default 28 °C |
+| Raamcontact aan/uit | rotary naar `0` (3 LEDs knipperen), `-` vasthouden tot blauwe (uit) of rode (aan) LED oplicht, rotary terug naar originele stand | — |
+| Fabrieksinstellingen | `-` en `+` ingedrukt houden terwijl de spanning erop gaat, loslaten zodra alle LEDs knipperen | — |
+
+Foutcode: snel knipperende blauwe LED = watertemperatuursensor controleren.
+
+### Gedrag van de Jaga unit (van belang voor de regeling)
+
+- De fans draaien proportioneel met het 0-10V-signaal en starten vanaf ±1 V.
+- De unit beslist zélf of hij draait, op basis van zijn eigen
+  watertemperatuursensor (Tw): **koelen alleen als Tw < 24 °C**, **verwarmen
+  alleen als Tw > 28 °C** (de instelbare grenzen hierboven). Hij kiest
+  koelmodus zodra Tw 2 °C onder de kamertemperatuur ligt, verwarmingsmodus
+  zodra Tw er 4 °C boven ligt, en gaat in standby bij < 1 °C verschil.
+  Draait de fan niet terwijl wij wel 0-10 V sturen: eerst Tw controleren.
+- Het (optionele) thermo-elektrische ventiel op de Jaga-print opent bij een
+  stuursignaal > 1,5 V en sluit bij < 0,5 V — wij sturen onze eigen klep via
+  het motor shield, maar dit verklaart het gedrag als er ooit wél een
+  ventiel op de Jaga-print hangt.
+
 ## Werking
 
 - **Thermostaat** (climate entity) met verwarmen én koelen. De ventilator
@@ -47,7 +101,7 @@ Maak in het ESPHome dashboard een nieuw apparaat aan met (zie
 
 ```yaml
 substitutions:
-  kamer: "master-bedroom"                     # -> device heet radiator-master-bedroom
+  kamer: "master-bedroom"                     # -> device heet dbh-master-bedroom
   bthome_mac: "00:00:00:00:00:00"
   bthome_bindkey: "geheim"
   api_key: "geheim"                  # openssl rand -base64 32
@@ -64,7 +118,7 @@ packages:
 
 WiFi komt uit de `secrets.yaml` van je ESPHome config-map
 (`wifi_ssid` / `wifi_password`). Als wifi niet lukt start een fallback
-hotspot `radiator-<kamer>` (wachtwoord: `jaga-fallback`, aanpasbaar via de
+hotspot `dbh-<kamer>` (wachtwoord: `jaga-fallback`, aanpasbaar via de
 substitution `fallback_ap_password`).
 
 Alle overige defaults (doeltemperaturen, PID-parameters, pinnen, BEMF-trigger,

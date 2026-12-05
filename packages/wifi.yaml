@@ -5,7 +5,7 @@ wifi:
 
   # Fallback hotspot als wifi niet lukt
   ap:
-    ssid: "radiator-${kamer}"
+    ssid: "dbh-${kamer}"
     password: ${fallback_ap_password}
 
 captive_portal:
