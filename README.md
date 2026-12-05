@@ -51,21 +51,27 @@ t.o.v. de voeding: + zit ónder (pin 5), − zit bóven (pin 2).
 ### Instellingen op de Jaga printplaat (JDPC)
 
 De **rotary-switch (roterende dipswitch)** op de print bepaalt de
-bedrijfsmodus. Jaga documenteert de volledige standentabel nergens publiek;
-dit is wat bekend is uit ervaring en de
-[HA-community thread](https://community.home-assistant.io/t/custom-jaga-dbh-controller-with-esphome/649769):
+bedrijfsmodus: de stand komt overeen met het cijfer/de letter in de
+DPC-configuratiecode (`DPC.HC5xxx` = stand 5, enz.). De volledige tabel
+staat in "Jaga DBH-SET volledige handleiding" in Paperless, hoofdstuk
+"3. Overzicht modus":
 
-| Stand | Betekenis |
+| Stand | Modus |
 | --- | --- |
-| `B` | fabrieksinstelling (af fabriek) |
-| `5` | **0-10V/BMS-aansturing — deze stand gebruiken wij** |
 | `0` | instelstand (o.a. raamcontact aan/uit, zie tabel hieronder) |
+| `3` | manueel (bedieningspaneel) |
+| `4` | manueel + watertemperatuurbewaking |
+| `5` | **0-10V BMS, puur signaalvolgend — deze stand gebruiken wij** |
+| `6` | 0-10V BMS + watertemperatuurbewaking (start pas bij Tw < 24 °C resp. > 28 °C; dit is wat de D03-B handleiding beschrijft) |
+| `A` | temperatuurmodus (ingebouwde thermostaat) |
+| `B` | auto-change-over modus (**fabrieksinstelling**) |
+| `E` | 0-5 / 5-10V BMS + watertemperatuurbewaking |
 
-Bij stand `5` reageert de unit puur op het 0-10V-signaal. Eventuele knoppen
-op een aangesloten bedieningspaneel werken dan als begrenzer van de maximale
-fansnelheid. De officiële handleiding (D03-B) noemt alleen stand `0` en
-"de originele stand"; de modus-sticker (`DPC.HC63xx`) op de behuizing geeft
-aan met welke configuratiecode de controller geleverd is.
+Wij gebruiken stand `5`: onze ESPHome-controller regelt fan én klep zelf
+(incl. dauwpuntbewaking), dus de unit moet het 0-10V-signaal blind volgen.
+Wil je dat de Jaga-print zelf óók op zijn watersensor bewaakt, kies dan
+stand `6`. Knoppen op een eventueel aangesloten bedieningspaneel werken in
+BMS-modus als begrenzer van de maximale fansnelheid.
 
 | Instelling | Hoe | Bereik / default |
 | --- | --- | --- |
@@ -79,12 +85,14 @@ Foutcode: snel knipperende blauwe LED = watertemperatuursensor controleren.
 ### Gedrag van de Jaga unit (van belang voor de regeling)
 
 - De fans draaien proportioneel met het 0-10V-signaal en starten vanaf ±1 V.
-- De unit beslist zélf of hij draait, op basis van zijn eigen
+- **Alleen in stand `6`** (0-10V mét watertemperatuurbewaking) beslist de
+  unit daarnaast zélf of hij draait, op basis van zijn eigen
   watertemperatuursensor (Tw): **koelen alleen als Tw < 24 °C**, **verwarmen
   alleen als Tw > 28 °C** (de instelbare grenzen hierboven). Hij kiest
   koelmodus zodra Tw 2 °C onder de kamertemperatuur ligt, verwarmingsmodus
   zodra Tw er 4 °C boven ligt, en gaat in standby bij < 1 °C verschil.
-  Draait de fan niet terwijl wij wel 0-10 V sturen: eerst Tw controleren.
+  In onze stand `5` volgt de unit het signaal blind — draait de fan niet
+  terwijl wij wel 0-10 V sturen, controleer dan eerst de rotary-stand.
 - Het (optionele) thermo-elektrische ventiel op de Jaga-print opent bij een
   stuursignaal > 1,5 V en sluit bij < 0,5 V — wij sturen onze eigen klep via
   het motor shield, maar dit verklaart het gedrag als er ooit wél een
