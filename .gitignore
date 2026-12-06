@@ -1,3 +1,5 @@
 .esphome/
 __pycache__/
 *.swp
+.claude/
+.DS_Store
