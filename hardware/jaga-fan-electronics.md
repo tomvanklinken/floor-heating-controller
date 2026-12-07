@@ -71,8 +71,19 @@ de hele keten (controller + interne fanprint):
   railspanning-presets (10 / 12,6 / 15 V), gekozen door ESPHome.
 - De strip wordt vervangen door een **passieve verdeelprint**: zelfde
   vorm/montage, zelfde JST-footprints, alles parallel, één voedingspaar
-  naar de FANS-klem van het AIO-bord. Nog vast te stellen: exact
-  JST-type (PH/XH), connectorposities, montagegaten en polariteit.
+  naar de FANS-klem van het AIO-bord.
+- **Connector geïdentificeerd** (foto 7 dec, strip "18090063_AUx"):
+  JST **PH 2,0 mm, 2-pins, SMT side-entry** (S2B-PH-SM4-stijl).
+  JLCPCB: **C54582899** (XY S2B-PH-SM4-TB, Extended, ruime voorraad).
+  Op de strip zit per fanpositie ook de BCP54 (T4) + schottky (D3) —
+  de "eigen printjes" per fan zijn dus secties van deze ene strip.
+- Nog vast te stellen: connectorposities langs de strip + montagegaten
+  (maatschets of foto met duimstok over de hele strip), polariteit van
+  de fanstekkers (rode draad = welke pin), en hoeveel strips er in de
+  unit zitten (9 fans, 4 connectors per strip?).
+- Let op bij bestellen: 370 mm is waarschijnlijk langer dan de maximale
+  Economic PCBA-maat (±250 mm) — dan wordt het Standard assembly, twee
+  gekoppelde deelprints, of zelf de connectors solderen (8 pads).
 - Vooraf verifiëren: draaien de fans zelf nog (één fan direct op 15 V),
   en wat is de stroom per fan op 15 V (dimensionering fanrail, §9).
 
