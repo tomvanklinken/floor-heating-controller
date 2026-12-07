@@ -59,6 +59,23 @@ over de fan.
   voor de werkelijke spanning, niet voor PWM — een gladde DC-rail is de
   juiste keuze, hard 24 V-PWM zou van het originele gedrag afwijken.
 
+## Besluit (7 dec 2026): interne print vervangen, niet repareren
+
+D1 bleek niet stuk. In plaats van verder repareren vervangt het AIO-bord
+de hele keten (controller + interne fanprint):
+
+- De interne print bij de fans is een strip van ca. **370×20 mm** met
+  SMD JST 2P-connectors voor de fans.
+- Nieuwe opzet: **alle fans parallel aan één DC-rail** van het AIO-bord;
+  geen aansturing per fan meer. De standen blijven bestaan als
+  railspanning-presets (10 / 12,6 / 15 V), gekozen door ESPHome.
+- De strip wordt vervangen door een **passieve verdeelprint**: zelfde
+  vorm/montage, zelfde JST-footprints, alles parallel, één voedingspaar
+  naar de FANS-klem van het AIO-bord. Nog vast te stellen: exact
+  JST-type (PH/XH), connectorposities, montagegaten en polariteit.
+- Vooraf verifiëren: draaien de fans zelf nog (één fan direct op 15 V),
+  en wat is de stroom per fan op 15 V (dimensionering fanrail, §9).
+
 ## Incident (7 dec 2026) — alle 9 fans dood
 
 - Tijdens het meten van de fanspanning is vermoedelijk kortsluiting
