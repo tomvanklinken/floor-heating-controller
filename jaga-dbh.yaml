@@ -15,11 +15,11 @@
 substitutions:
   # ---------------------------------------------------------------------------
   # Verplicht - override deze in je eigen config (zie example.yaml):
-  #   kamer, api_key, bthome_mac, bthome_bindkey, dallas_aanvoer, dallas_retour
+  #   kamer, api_key, bthome_mac, dallas_aanvoer, dallas_retour
+  #   (bthome_bindkey alleen bij een versleutelde thermometer, zie packages/bthome.yaml)
   # ---------------------------------------------------------------------------
   kamer: "kamer"                    # alleen kleine letters/cijfers/streepjes
   bthome_mac: "00:00:00:00:00:00"
-  bthome_bindkey: "00000000000000000000000000000000"
   dallas_aanvoer: "0x0000000000000000"
   dallas_retour: "0x0000000000000000"
   # api_key heeft bewust geen default

@@ -2,8 +2,15 @@
 # dauwpuntberekening voor de koelbeveiliging.
 #
 # bthome_mithermometer zit tegenwoordig in ESPHome-core; de oude externe repo
-# (chbgdn/bthome_mithermometer) is van GitHub verdwenen. Core kent geen aparte
-# hub-sectie meer: mac_address en bindkey staan direct op het sensorplatform.
+# (chbgdn/bthome_mithermometer) is van GitHub verdwenen.
+#
+# Let op: het core-component WEIGERT onversleutelde frames zodra er een bindkey
+# geconfigureerd is. Daarom staat hier geen bindkey; zendt jouw thermometer
+# versleuteld, voeg hem dan in de device-config toe met:
+#
+#   sensor:
+#     - id: !extend bthome_device
+#       bindkey: ${bthome_bindkey}
 esp32_ble_tracker:
   scan_parameters:
     active: false
@@ -15,7 +22,6 @@ sensor:
   - platform: bthome_mithermometer
     id: bthome_device
     mac_address: ${bthome_mac}
-    bindkey: ${bthome_bindkey}
     temperature:
       name: "Kamer temperatuur"
       id: kamer_temperatuur

@@ -123,7 +123,6 @@ Maak in het ESPHome dashboard een nieuw apparaat aan met (zie
 substitutions:
   kamer: "master-bedroom"                     # -> device heet dbh-master-bedroom
   bthome_mac: "00:00:00:00:00:00"
-  bthome_bindkey: "geheim"
   api_key: "geheim"                  # openssl rand -base64 32
   dallas_aanvoer: "0x0000000000000000"
   dallas_retour: "0x0000000000000000"
@@ -134,6 +133,19 @@ packages:
     ref: main
     files: [jaga-dbh.yaml]
     refresh: 1d
+```
+
+Zendt je BTHome-thermometer **versleuteld**, voeg dan de bindkey toe (het
+core-component weigert onversleutelde frames zodra er een bindkey staat, dus
+laat hem weg bij een onversleutelde thermometer):
+
+```yaml
+substitutions:
+  bthome_bindkey: "geheim"           # of !secret ..._bindkey
+
+sensor:
+  - id: !extend bthome_device
+    bindkey: ${bthome_bindkey}
 ```
 
 WiFi komt uit de `secrets.yaml` van je ESPHome config-map

@@ -10,7 +10,6 @@
 substitutions:
   kamer: "master-bedroom" # alleen kleine letters/cijfers/streepjes -> device: radiator-master-bedroom
   bthome_mac: "38:1F:8D:C5:B5:E2"
-  bthome_bindkey: "geheim"
   api_key: "geheim" # 32-byte base64, genereer met: openssl rand -base64 32
   dallas_aanvoer: "0x0000000000000000"
   dallas_retour: "0x0000000000000000"
@@ -25,3 +24,10 @@ packages:
     ref: main
     files: [jaga-dbh.yaml]
     refresh: 1d
+
+# Zendt je BTHome-thermometer versleuteld? Voeg dan de bindkey toe:
+# substitutions:
+#   bthome_bindkey: "geheim"           # of !secret ..._bindkey
+# sensor:
+#   - id: !extend bthome_device
+#     bindkey: ${bthome_bindkey}
