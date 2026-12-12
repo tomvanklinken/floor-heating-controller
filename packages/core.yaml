@@ -52,7 +52,8 @@ logger:
     endstop: INFO
     text_sensor: ERROR
     dallas.temp.sensor: ERROR
-    gpio.one_wire: INFO
+    # DEBUG: anders toont "Zoek 1-wire adressen" de gevonden adressen niet
+    gpio.one_wire: DEBUG
     esp32.preferences: NONE
     safe_mode: NONE
     esp32_ble_tracker: INFO

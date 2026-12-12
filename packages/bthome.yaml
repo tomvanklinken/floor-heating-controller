@@ -1,9 +1,9 @@
 # Kamertemperatuur + luchtvochtigheid via BTHome (pvvx firmware) en
 # dauwpuntberekening voor de koelbeveiliging.
-external_components:
-  - source: github://chbgdn/bthome_mithermometer
-    components: [bthome_mithermometer]
-
+#
+# bthome_mithermometer zit tegenwoordig in ESPHome-core; de oude externe repo
+# (chbgdn/bthome_mithermometer) is van GitHub verdwenen. Core kent geen aparte
+# hub-sectie meer: mac_address en bindkey staan direct op het sensorplatform.
 esp32_ble_tracker:
   scan_parameters:
     active: false
@@ -11,14 +11,11 @@ esp32_ble_tracker:
 bluetooth_proxy:
   active: false
 
-bthome_mithermometer:
-  - id: bthome_device
-    mac_address: ${bthome_mac}
-    bindkey: ${bthome_bindkey}
-
 sensor:
   - platform: bthome_mithermometer
     id: bthome_device
+    mac_address: ${bthome_mac}
+    bindkey: ${bthome_bindkey}
     temperature:
       name: "Kamer temperatuur"
       id: kamer_temperatuur
